@@ -2,9 +2,6 @@ import { ReactNode } from "react";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 
-import { ShellChrome } from "@/components/shell/shell-chrome";
-import { WorkspaceHubProvider } from "@/providers/workspace-hub-provider";
-
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -20,7 +17,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Workspace Hub",
-  description: "Central hub for local workspaces, apps and streams.",
+  description: "Minimal launcher for live workspace apps.",
 };
 
 export default function RootLayout({
@@ -31,9 +28,7 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body className={`${display.variable} ${mono.variable} font-[var(--font-display)]`}>
-        <WorkspaceHubProvider>
-          <ShellChrome>{children}</ShellChrome>
-        </WorkspaceHubProvider>
+        {children}
       </body>
     </html>
   );

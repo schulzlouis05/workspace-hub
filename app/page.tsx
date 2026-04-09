@@ -1,5 +1,10 @@
-import { WorkspaceOverview } from "@/components/workspaces/workspace-overview";
+import { LiveAppLauncher } from "@/components/hub/live-app-launcher";
+import { getLiveWorkspaceGroups } from "@/lib/live-app-discovery";
 
-export default function HomePage() {
-  return <WorkspaceOverview />;
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const workspaces = await getLiveWorkspaceGroups();
+
+  return <LiveAppLauncher workspaces={workspaces} />;
 }
